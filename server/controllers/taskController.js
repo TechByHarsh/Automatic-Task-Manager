@@ -1,5 +1,6 @@
 import Task from '../models/Task.js';
 import User from '../models/User.js';
+import mongoose from 'mongoose';
 import { calculatePriorityScore, batchCalculatePriorities } from '../dsa-engine/priorityEngine.js';
 import { scheduleTasksGreedy, buildTaskDAG } from '../dsa-engine/scheduler.js';
 
@@ -326,6 +327,10 @@ export const getDAG = async (req, res, next) => {
  */
 export const getTask = async (req, res, next) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ success: false, message: 'Invalid task id.' });
+        }
+
         const task = await Task.findOne({
             _id: req.params.id,
             owner: req.user._id,
@@ -402,6 +407,10 @@ export const createTask = async (req, res, next) => {
  */
 export const updateTask = async (req, res, next) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ success: false, message: 'Invalid task id.' });
+        }
+
         const task = await Task.findOne({
             _id: req.params.id,
             owner: req.user._id,
@@ -462,6 +471,10 @@ export const updateTask = async (req, res, next) => {
  */
 export const deleteTask = async (req, res, next) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ success: false, message: 'Invalid task id.' });
+        }
+
         const task = await Task.findOneAndDelete({
             _id: req.params.id,
             owner: req.user._id,

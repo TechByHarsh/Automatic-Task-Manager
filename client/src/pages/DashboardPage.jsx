@@ -191,11 +191,19 @@ const DashboardPage = () => {
   };
 
   const handleDelete = async (id) => {
+    if (!id) {
+      toast.error('Unable to delete task: missing task id.');
+      return;
+    }
     if (!confirm('Delete this task?')) return;
     await deleteTask(id);
   };
 
   const handleStatusChange = async (id, status) => {
+    if (!id) {
+      toast.error('Unable to update task: missing task id.');
+      return;
+    }
     await updateTask(id, { status });
   };
 
@@ -221,8 +229,14 @@ const DashboardPage = () => {
         return;
       }
 
+      const focusTaskId = activeFocusTask._id || activeFocusTask.id;
+      if (!focusTaskId) {
+        toast.error('Unable to start focus session: task id is missing.');
+        return;
+      }
+
       const startTime = new Date();
-      setFocusSessionTask({ _id: activeFocusTask._id, title: activeFocusTask.title });
+      setFocusSessionTask({ _id: focusTaskId, title: activeFocusTask.title || activeFocusTask.name || 'Untitled Task' });
       setFocusSessionStartedAt(startTime);
       setFocusElapsedSeconds(0);
       setFocusSessionSummary(null);

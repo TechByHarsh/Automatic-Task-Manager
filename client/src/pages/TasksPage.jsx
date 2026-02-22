@@ -55,12 +55,14 @@ const TasksPage = () => {
   };
 
   const handleDelete = async (id) => {
+    if (!id) return;
     if (confirm('Are you sure you want to delete this task? This action cannot be undone.')) {
       await deleteTask(id);
     }
   };
 
   const handleStatusChange = async (id, status) => {
+    if (!id) return;
     await updateTask(id, { status });
   };
 

@@ -113,10 +113,23 @@ export const calculatePriorityScore = (task, options = {}) => {
  * @returns {Array} tasks with updated score/tier
  */
 export const batchCalculatePriorities = (tasks, completedIds = new Set()) => {
-    // Build quick lookup of all tasks by ID
-    const taskMap = new Map(tasks.map((t) => [t._id.toString(), t]));
+    const normalizeTask = (task) => {
+        if (task && typeof task.toObject === 'function') {
+            return task.toObject();
+        }
+        return { ...task };
+    };
 
-    return tasks.map((task) => {
+    const normalizedTasks = tasks.map(normalizeTask);
+
+    // Build quick lookup of all tasks by ID
+    const taskMap = new Map(
+        normalizedTasks
+            .filter((t) => t?._id)
+            .map((t) => [t._id.toString(), t])
+    );
+
+    return normalizedTasks.map((task) => {
         const taskId = task._id.toString();
         const deps = (task.dependencies || []).map((d) =>
             d._id ? d._id.toString() : d.toString()
