@@ -79,13 +79,15 @@ const PinwheelSpinner = ({ size = 16, color = '#FC703C', spinning = true }) => (
 const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
   const [expanded, setExpanded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const taskId = task?._id || task?.id;
+  const taskTitle = task?.title || task?.name || 'Untitled Task';
   const overdue = isOverdue(task.deadline, task.status);
   const dateInfo = formatDate(task.deadline);
   const statusStyle = statusConfig[task.status] || statusConfig.pending;
 
   return (
     <div
-      title={task.title}
+      title={taskTitle}
       className={`
         relative group rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]
         ${overdue ? 'bg-red-950/20' : 'bg-[#2B1B17]'}
@@ -148,9 +150,9 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
                 ${task.status === 'completed' ? 'line-through text-[#CCC4BE]/50' : 'text-[#FDF8F0]'}
                 ${isHovered ? 'translate-x-1' : ''}
               `}
-              title={task.title}
+              title={taskTitle}
             >
-              {task.title}
+              {taskTitle}
             </h3>
           </div>
 
@@ -175,7 +177,7 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
               <Edit2 size={18} />
             </button>
             <button
-              onClick={() => onDelete?.(task._id)}
+              onClick={() => taskId && onDelete?.(taskId)}
               className="p-2 rounded-xl text-[#CCC4BE] hover:bg-red-500/20 hover:text-red-400 transition-all duration-200 hover:scale-110"
               title="Delete"
             >
@@ -247,10 +249,10 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
 
           {task.dependencies?.length > 0 && (
             <div className="mb-4">
-              <p className="text-xs font-black text-[#FDF8F0] uppercase tracking-wider mb-2 flex items-center gap-2">
+              <div className="text-xs font-black text-[#FDF8F0] uppercase tracking-wider mb-2 flex items-center gap-2">
                 <PinwheelSpinner size={12} color="#FC703C" spinning={false} />
                 Dependencies
-              </p>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {task.dependencies.map((dep) => (
                   <span
@@ -269,8 +271,8 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
             {['pending', 'in-progress', 'completed'].map((status) => (
               <button
                 key={status}
-                onClick={() => onStatusChange?.(task._id, status)}
-                disabled={task.status === status}
+                onClick={() => taskId && onStatusChange?.(taskId, status)}
+                disabled={task.status === status || !taskId}
                 className={`
                   relative overflow-hidden px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300
                   ${task.status === status
