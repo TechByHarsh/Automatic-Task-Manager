@@ -2,7 +2,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CheckSquare, GitBranch, User, LogOut, Menu, Zap,
 } from 'lucide-react';
-import { createElement, useState } from 'react';
+import { createElement, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const navItems = [
@@ -11,6 +11,7 @@ const navItems = [
   { to: '/dependencies', label: 'Dependencies', icon: GitBranch },
   { to: '/profile', label: 'Profile', icon: User },
 ];
+const SIDEBAR_COLLAPSED_STORAGE_KEY = 'priosync:sidebar:collapsed';
 
 /**
  * PinwheelLogo - A custom SVG component that spins continuously
@@ -67,8 +68,22 @@ const Sidebar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [hoveredItem, setHoveredItem] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(collapsed));
+    } catch {
+      // Ignore storage failures in restricted browser contexts.
+    }
+  }, [collapsed]);
 
   const handleLogout = () => {
     logout();
@@ -82,7 +97,7 @@ const Sidebar = () => {
     <aside
       className={`flex flex-col h-screen bg-[#2B1B17] border-r border-[#FC703C]/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
         collapsed ? 'w-20' : 'w-72'
-      } shrink-0 relative overflow-hidden bpmf-huninn-regular`}
+      } shrink-0 relative ${collapsed ? 'overflow-x-visible overflow-y-hidden' : 'overflow-hidden'} bpmf-huninn-regular`}
     >
       {/* Decorative Background Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -90,14 +105,14 @@ const Sidebar = () => {
       />
 
       {/* Header Section */}
-      <div className="relative flex items-center justify-between px-6 py-6 border-b border-[#FC703C]/10">
+      <div className={`relative flex items-center transition-all duration-500 ${collapsed ? 'justify-center' : 'justify-between'} px-6 py-6 border-b border-[#FC703C]/10`}>
         {/* Logo Area */}
-        <div className={`flex items-center gap-3 transition-all duration-500 ${collapsed ? 'justify-center w-full' : ''}`}>
+        <div className={`flex items-center gap-3 transition-all duration-500 ${collapsed ? 'justify-center' : ''}`}>
           <div className="relative group cursor-pointer">
             <div className="absolute inset-0 bg-[#FC703C] blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-            
+
           </div>
-          
+
           {!collapsed && (
             <div className="flex flex-col overflow-hidden">
               <span className="chillax-bold font-black text-[#FDF8F0] text-4xl tracking-tighter leading-none">
@@ -110,8 +125,16 @@ const Sidebar = () => {
           )}
         </div>
 
-        {/* Collapse Toggle */}
-        {!collapsed && (
+        {/* Toggle Button - Collapse or Expand */}
+        {collapsed ? (
+          <button
+            onClick={() => setCollapsed(false)}
+            className="w-8 h-12 bg-[#FC703C] rounded-r-lg flex items-center justify-center text-[#2B1B17] hover:bg-[#ff855c] transition-all duration-300 shadow-lg shadow-orange-900/20"
+            aria-label="Expand sidebar"
+          >
+            <Menu size={14} strokeWidth={3} />
+          </button>
+        ) : (
           <button
             onClick={() => setCollapsed(true)}
             className="p-2 rounded-full text-[#CCC4BE] hover:text-[#FC703C] hover:bg-[#FC703C]/10 transition-all duration-300"
@@ -121,17 +144,6 @@ const Sidebar = () => {
           </button>
         )}
       </div>
-
-      {/* Expand Toggle (Visible only when collapsed) */}
-      {collapsed && (
-        <button
-          onClick={() => setCollapsed(false)}
-          className="absolute top-6 right-[-12px] z-50 w-6 h-12 bg-[#FC703C] rounded-r-lg flex items-center justify-center text-[#2B1B17] hover:bg-[#ff855c] transition-colors shadow-lg shadow-orange-900/20"
-          aria-label="Expand sidebar"
-        >
-          <Menu size={14} strokeWidth={3} />
-        </button>
-      )}
 
       {/* Navigation Links */}
       <nav className="flex-1 px-4 py-8 space-y-2 overflow-y-auto scrollbar-hide">
