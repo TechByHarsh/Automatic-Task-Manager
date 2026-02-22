@@ -93,45 +93,40 @@ const LandingPage = () => {
     <div className="min-h-screen bg-[#f8f7f2] bpmf-huninn-regular">
       
       {/* Floating Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 pt-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between px-6 py-4 rounded-full
-                          bg-white/80 backdrop-blur-xl shadow-lg border border-white/20">
+      <nav className="top-0 left-0 right-0 z-50 px-6 pt-6">
+        <div className="min-w-full mx-auto">
+          <div className="flex items-center justify-between px-6 py-4 ">
 
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="relative w-8 h-8">
+              {/* <div className="relative w-8 h-8">
                 <svg viewBox="0 0 40 40" className="w-full h-full animate-spin-slow">
                   <path d="M20 0C20 0 25 10 20 20C15 10 20 0 20 0Z" fill="#FC703C"/>
                   <path d="M40 20C40 20 30 25 20 20C30 15 40 20 40 20Z" fill="#EEA175"/>
                   <path d="M20 40C20 40 15 30 20 20C25 30 20 40 20 40Z" fill="#2B1B17"/>
                   <path d="M0 20C0 20 10 15 20 20C10 25 0 20 0 20Z" fill="#FC703C"/>
                 </svg>
-              </div>
-              <span className="font-semibold text-2xl text-[#2B1B17] tracking-tight chillax-bold">
+              </div> */}
+              <span className="font-semibold text-4xl text-[#2B1B17] tracking-tight chillax-bold">
                 Prio<span className="text-[#FC703C]">Sync</span>
               </span>
             </Link>
 
             {/* Nav Links */}
-            <div className="hidden md:flex items-center gap-8">
-              <Link to="/features" className="text-sm font-medium text-[#4A3A36] hover:text-[#FC703C] transition-colors">Features</Link>
-              <Link to="/pricing" className="text-sm font-medium text-[#4A3A36] hover:text-[#FC703C] transition-colors">Pricing</Link>
-              <Link to="/docs" className="text-sm font-medium text-[#4A3A36] hover:text-[#FC703C] transition-colors">Docs</Link>
-            </div>
+          
 
             {/* Auth Buttons */}
             <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="hidden sm:block text-sm font-medium text-[#4A3A36] hover:text-[#2B1B17] transition-colors px-4 py-2"
+                className="hidden sm:block text-lg font-medium text-[#4A3A36] hover:text-[#2B1B17] transition-colors px-4 py-2"
               >
                 Log in
               </Link>
 
               <Link
                 to="/register"
-                className="text-sm font-medium text-white bg-[#FC703C] px-5 py-2.5 rounded-full hover:bg-[#E85C2A] transition-all hover:scale-105 hover:shadow-lg"
+                className="text-lg font-medium text-white bg-[#FC703C] px-5 py-2.5 rounded-full hover:bg-[#E85C2A] transition-all hover:scale-105 hover:shadow-lg"
               >
                 Get Started
               </Link>
@@ -143,11 +138,13 @@ const LandingPage = () => {
 
       {/* Hero Section - GSAP Style */}
       <section ref={heroRef} className="min-h-screen pt-32 pb-20 px-6 flex flex-col justify-center relative overflow-hidden">
+        
         {/* Background decorative elements */}
         <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#EEA175]/20 rounded-full blur-3xl animate-pulse-slow" />
         <div className="absolute bottom-0 left-1/4 w-64 h-64 bg-[#FC703C]/10 rounded-full blur-2xl" />
         
         <div className="max-w-7xl mx-auto w-full relative z-10">
+          
           
           {/* Main Hero Content - GSAP Style Typography */}
           <div className="relative mb-16">
@@ -679,10 +676,7 @@ const LandingPage = () => {
           <h2 className="text-4xl lg:text-5xl font-bold text-[#2B1B17] leading-tight mb-6">
             Ready to maximize your focus?
           </h2>
-          <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto">
-            Join thousands of productive teams who prioritize smarter, not harder. 
-            Start your free trial today.
-          </p>
+          
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -692,14 +686,8 @@ const LandingPage = () => {
               Create Free Account
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <button className="w-full sm:w-auto px-8 py-4 text-[#2B1B17] font-medium hover:underline underline-offset-4">
-              View Pricing →
-            </button>
           </div>
 
-          <p className="mt-6 text-sm text-gray-400">
-            No credit card required. 14-day free trial.
-          </p>
         </div>
       </section>
 
@@ -713,9 +701,6 @@ const LandingPage = () => {
             {/* Brand & Newsletter */}
             <div className="space-y-6">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-                  <Zap size={16} className="text-[#2B1B17]" />
-                </div>
                 <span className="font-semibold text-2xl">PrioSync</span>
               </div>
               

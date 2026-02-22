@@ -43,9 +43,12 @@ const CompletionChart = ({ byTier = {}, byStatus = {} }) => {
     const totalTasks = tierData.reduce((sum, item) => sum + item.value, 0);
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+            className="grid gap-5"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}
+        >
             {/* By Priority Tier */}
-            <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215] hover:shadow-[6px_6px_0_#452215] hover:-translate-y-1 transition-all duration-200">
+            <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[2px_2px_0_#452215]/30 hover:shadow-[4px_4px_0_#452215]/40 hover:-translate-y-0.5 transition-all duration-200">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-[#FC703C]/10 flex items-center justify-center">
                         <Target className="w-5 h-5 text-[#FC703C]" />
@@ -112,7 +115,7 @@ const CompletionChart = ({ byTier = {}, byStatus = {} }) => {
             </div>
 
             {/* By Status */}
-            <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215] hover:shadow-[6px_6px_0_#452215] hover:-translate-y-1 transition-all duration-200">
+            <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[2px_2px_0_#452215]/30 hover:shadow-[4px_4px_0_#452215]/40 hover:-translate-y-0.5 transition-all duration-200">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-[#EEA175]/10 flex items-center justify-center">
                         <CheckCircle2 className="w-5 h-5 text-[#EEA175]" />

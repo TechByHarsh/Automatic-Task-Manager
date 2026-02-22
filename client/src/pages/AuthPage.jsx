@@ -169,17 +169,12 @@ const AuthPage = () => {
           <Link to="/" className="inline-flex items-center gap-3 mb-4 group">
             <div className="relative w-12 h-12">
               {/* Animated Pinwheel */}
-              <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow">
-                <path d="M50 0C50 0 65 25 50 50C35 25 50 0 50 0Z" fill="#FC703C"/>
-                <path d="M100 50C100 50 75 65 50 50C75 35 100 50 100 50Z" fill="#EEA175"/>
-                <path d="M50 100C50 100 35 75 50 50C65 75 50 100 50 100Z" fill="#2B1B17"/>
-                <path d="M0 50C0 50 25 35 50 50C25 65 0 50 0 50Z" fill="#FC703C"/>
-              </svg>
+
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-2.5 h-2.5 bg-[#f8f7f2] rounded-full" />
               </div>
             </div>
-            <span className="font-bold text-2xl text-[#2B1B17] tracking-tight">
+            <span className="font-bold text-3xl text-[#2B1B17] tracking-tight chillax-extrabold">
               Prio<span className="text-[#FC703C]">Sync</span>
             </span>
           </Link>
@@ -188,7 +183,7 @@ const AuthPage = () => {
           <div className="flex items-start justify-center gap-3">
             <span className="text-3xl text-[#FC703C]/60 font-light mt-1">{`{`}</span>
             <div className="text-center">
-              <h1 className="text-3xl md:text-4xl font-bold text-[#2B1B17] leading-tight tracking-tight">
+              <h1 className="text-2xl md:text-xl font-bold text-[#2B1B17] leading-tight tracking-tight">
                 {isLogin ? 'Welcome back' : 'Get Started'}
               </h1>
               <p className="text-[#2B1B17]/50 mt-1 text-sm">

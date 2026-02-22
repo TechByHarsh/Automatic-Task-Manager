@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import Sidebar from '../components/Sidebar.jsx';
-import Navbar from '../components/Navbar.jsx';
+// import Navbar from '../components/Navbar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import authService from '../services/authService.js';
 import useTasks from '../hooks/useTasks.js';
@@ -67,11 +67,11 @@ const ProfilePage = () => {
   const tierInfo = tier;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f8f7f2]">
+    <div className="flex h-screen overflow-hidden bg-[#f8f7f2] bpmf-huninn-regular">
       <Sidebar />
       
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Navbar title="Profile" />
+        {/* <Navbar title="Profile" /> */}
         
         <main className="flex-1 overflow-y-auto">
           {/* GSAP-Style Hero Section */}

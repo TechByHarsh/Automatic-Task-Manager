@@ -85,6 +85,7 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
 
   return (
     <div
+      title={task.title}
       className={`
         relative group rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]
         ${overdue ? 'bg-red-950/20' : 'bg-[#2B1B17]'}

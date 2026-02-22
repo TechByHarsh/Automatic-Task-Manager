@@ -40,6 +40,11 @@ const taskService = {
     const { data } = await httpClient.delete(`/tasks/${id}`);
     return data;
   },
+
+  async logFocusSession(payload) {
+    const { data } = await httpClient.post('/tasks/focus-session', payload);
+    return data;
+  },
 };
 
 export default taskService;

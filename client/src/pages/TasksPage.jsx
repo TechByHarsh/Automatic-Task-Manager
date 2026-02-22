@@ -5,7 +5,7 @@ import {
   ArrowRight, Sparkles, Target, Zap
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
-import Navbar from '../components/Navbar.jsx';
+// import Navbar from '../components/Navbar.jsx';
 import TaskCard from '../components/TaskCard.jsx';
 import TaskModal from '../components/TaskModal.jsx';
 import EmptyState from '../components/EmptyState.jsx';
@@ -54,14 +54,14 @@ const TasksPage = () => {
     setModalOpen(true);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (confirm('Are you sure you want to delete this task? This action cannot be undone.')) {
-      deleteTask(id);
+      await deleteTask(id);
     }
   };
 
-  const handleStatusChange = (id, status) => {
-    updateTask(id, { status });
+  const handleStatusChange = async (id, status) => {
+    await updateTask(id, { status });
   };
 
   const handleCreate = () => {
@@ -115,12 +115,12 @@ const TasksPage = () => {
   const activeStatus = STATUSES.find((status) => status.id === filterStatus);
 
   return (
-    <div className="min-h-screen bg-[#f8f7f2]">
+    <div className="min-h-screen bg-[#f8f7f2] bpmf-huninn-regular">
       <div className="flex h-screen overflow-hidden">
         <Sidebar />
 
         <div className="flex-1 flex flex-col overflow-hidden">
-          <Navbar title="Tasks" />
+          {/* <Navbar title="Tasks" /> */}
 
           <main className="flex-1 overflow-y-auto">
             {/* GSAP-Style Hero Section */}
@@ -157,7 +157,7 @@ const TasksPage = () => {
                       <div className="w-2.5 h-2.5 bg-[#2B1B17] rounded-full" />
                     </div>
                   </div>
-                  <span className="text-white/40 text-sm uppercase tracking-widest">{`{ Tasks }`}</span>
+                  <span className="text-white/40 text-3xl uppercase tracking-widest">{`{ Tasks }`}</span>
                 </div>
 
                 {/* Giant Typography */}
@@ -357,7 +357,7 @@ const TasksPage = () => {
                     ))}
                   </div>
                 ) : (
-                  <div className="bg-white rounded-3xl p-12 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215]">
+                  <div className="bg-[#DBB68F] rounded-3xl p-12 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215]">
                     <EmptyState
                       icon={activeStatus.icon}
                       title={search ? 'No matching tasks' : `No ${activeStatus.label.toLowerCase()}`}

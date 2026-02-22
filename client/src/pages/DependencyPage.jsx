@@ -5,7 +5,7 @@ import {
   CheckCircle2, Clock, AlertCircle
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
-import Navbar from '../components/Navbar.jsx';
+// import Navbar from '../components/Navbar.jsx';
 import DependencyGraph from '../components/DependencyGraph.jsx';
 import useTasks from '../hooks/useTasks.js';
 
@@ -28,11 +28,11 @@ const DependencyPage = () => {
   const edgeCount = dagData?.edges?.length || 0;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f8f7f2]">
+    <div className="flex h-screen overflow-hidden bg-[#f8f7f2] bpmf-huninn-regular">
       <Sidebar />
       
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Navbar title="Dependencies" />
+        {/* <Navbar title="Dependencies" /> */}
         
         <main className="flex-1 overflow-y-auto">
           {/* GSAP-Style Hero Section */}
@@ -79,7 +79,7 @@ const DependencyPage = () => {
                     <div className="w-2.5 h-2.5 bg-[#2B1B17] rounded-full" />
                   </div>
                 </div>
-                <span className="text-white/40 text-sm uppercase tracking-widest">{`{ Dependencies }`}</span>
+                <span className="text-white/40 text-3xl uppercase tracking-widest">{`{ Dependencies }`}</span>
               </div>
 
               {/* Giant Typography */}

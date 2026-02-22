@@ -43,6 +43,35 @@ const userSchema = new mongoose.Schema(
             type: Number,
             default: 0,
         },
+        focusSessions: [
+            {
+                task: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: 'Task',
+                    default: null,
+                },
+                startedAt: {
+                    type: Date,
+                    required: true,
+                },
+                endedAt: {
+                    type: Date,
+                    required: true,
+                },
+                durationSeconds: {
+                    type: Number,
+                    required: true,
+                    min: 1,
+                },
+                completed: {
+                    type: Boolean,
+                    default: false,
+                },
+            },
+        ],
+        lastFocusAt: {
+            type: Date,
+        },
     },
     {
         timestamps: true,

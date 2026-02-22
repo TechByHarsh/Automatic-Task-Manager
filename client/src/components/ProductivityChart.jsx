@@ -19,7 +19,7 @@ const CustomTooltip = ({ active, payload, label }) => {
 const ProductivityChart = ({ data = [] }) => {
     if (!data.length) {
         return (
-            <div className="bg-white rounded-2xl p-6 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215]">
+            <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[2px_2px_0_#452215]/30">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-[#FC703C]/10 flex items-center justify-center">
                         <TrendingUp className="w-5 h-5 text-[#FC703C]" />
@@ -40,9 +40,9 @@ const ProductivityChart = ({ data = [] }) => {
     const avgPerDay = (totalCompleted / data.length).toFixed(1);
 
     return (
-        <div className="bg-white rounded-2xl p-6 border border-[#2B1B17]/5 shadow-[4px_4px_0_#452215] hover:shadow-[6px_6px_0_#452215] hover:-translate-y-1 transition-all duration-200">
+        <div className="bg-white rounded-2xl p-5 border border-[#2B1B17]/5 shadow-[2px_2px_0_#452215]/30 hover:shadow-[4px_4px_0_#452215]/40 hover:-translate-y-0.5 transition-all duration-200">
             {/* Header */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[#FC703C]/10 flex items-center justify-center">
                         <TrendingUp className="w-5 h-5 text-[#FC703C]" />
@@ -55,7 +55,7 @@ const ProductivityChart = ({ data = [] }) => {
                         </p>
                     </div>
                 </div>
-                
+
                 {/* Stats */}
                 <div className="text-right">
                     <p className="text-2xl font-bold text-[#FC703C]">{totalCompleted}</p>
@@ -64,7 +64,7 @@ const ProductivityChart = ({ data = [] }) => {
             </div>
 
             {/* Chart */}
-            <div className="h-48 -ml-2">
+            <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart 
                         data={data} 

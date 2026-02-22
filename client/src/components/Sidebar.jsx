@@ -82,7 +82,7 @@ const Sidebar = () => {
     <aside
       className={`flex flex-col h-screen bg-[#2B1B17] border-r border-[#FC703C]/20 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
         collapsed ? 'w-20' : 'w-72'
-      } shrink-0 relative overflow-hidden`}
+      } shrink-0 relative overflow-hidden bpmf-huninn-regular`}
     >
       {/* Decorative Background Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -95,12 +95,12 @@ const Sidebar = () => {
         <div className={`flex items-center gap-3 transition-all duration-500 ${collapsed ? 'justify-center w-full' : ''}`}>
           <div className="relative group cursor-pointer">
             <div className="absolute inset-0 bg-[#FC703C] blur-lg opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-            <PinwheelLogo size={collapsed ? 36 : 40} />
+            
           </div>
           
           {!collapsed && (
             <div className="flex flex-col overflow-hidden">
-              <span className="font-black text-[#FDF8F0] text-xl tracking-tighter uppercase leading-none">
+              <span className="chillax-bold font-black text-[#FDF8F0] text-4xl tracking-tighter leading-none">
                 Prio<span className="text-[#FC703C]">Sync</span>
               </span>
               <span className="text-[10px] text-[#CCC4BE] tracking-[0.2em] uppercase font-bold mt-0.5">

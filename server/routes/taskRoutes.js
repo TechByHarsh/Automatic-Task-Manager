@@ -8,6 +8,7 @@ import {
     getTopTasks,
     getStats,
     getDAG,
+    logFocusSession,
 } from '../controllers/taskController.js';
 import { protect } from '../middleware/auth.js';
 
@@ -19,6 +20,7 @@ router.use(protect);
 router.get('/top', getTopTasks);
 router.get('/stats', getStats);
 router.get('/dag', getDAG);
+router.post('/focus-session', logFocusSession);
 
 router.route('/').get(getTasks).post(createTask);
 router.route('/:id').get(getTask).put(updateTask).delete(deleteTask);

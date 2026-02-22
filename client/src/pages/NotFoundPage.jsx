@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
 
 const NotFoundPage = () => (
-  <div className="min-h-screen bg-bg-light flex flex-col items-center justify-center text-center px-6">
+  <div className=" bpmf-huninn-regular min-h-screen bg-bg-light flex flex-col items-center justify-center text-center px-6">
     <div className="w-16 h-16 rounded-2xl bg-primary/15 flex items-center justify-center mb-5">
       <Zap size={28} className="text-primary" />
     </div>

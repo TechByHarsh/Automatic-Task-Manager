@@ -24,6 +24,14 @@ const recomputeScore = async (task, allUserTasks) => {
     return task;
 };
 
+const toDayKey = (value) => {
+    const date = new Date(value);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
+
 /**
  * GET /api/tasks
  * Get all tasks for the authenticated user, sorted by priority score
@@ -90,12 +98,28 @@ export const getTopTasks = async (req, res, next) => {
  */
 export const getStats = async (req, res, next) => {
     try {
-        const [total, completed, inProgress, pending, cancelled] = await Promise.all([
+        const week = new Date();
+        week.setDate(week.getDate() - 7);
+        const streakWindow = new Date();
+        streakWindow.setDate(streakWindow.getDate() - 45);
+
+        const [total, completed, inProgress, pending, cancelled, recentCompletions, streakCompletions, user] = await Promise.all([
             Task.countDocuments({ owner: req.user._id }),
             Task.countDocuments({ owner: req.user._id, status: 'completed' }),
             Task.countDocuments({ owner: req.user._id, status: 'in-progress' }),
             Task.countDocuments({ owner: req.user._id, status: 'pending' }),
             Task.countDocuments({ owner: req.user._id, status: 'cancelled' }),
+            Task.find({
+                owner: req.user._id,
+                status: 'completed',
+                completedAt: { $gte: week },
+            }).select('completedAt title'),
+            Task.find({
+                owner: req.user._id,
+                status: 'completed',
+                completedAt: { $gte: streakWindow },
+            }).select('completedAt'),
+            User.findById(req.user._id).select('focusSessions'),
         ]);
 
         // Completion rate
@@ -113,15 +137,6 @@ export const getStats = async (req, res, next) => {
             { $match: { owner: req.user._id } },
             { $group: { _id: '$priorityTier', count: { $sum: 1 } } },
         ]);
-
-        // Completion over last 7 days
-        const week = new Date();
-        week.setDate(week.getDate() - 7);
-        const recentCompletions = await Task.find({
-            owner: req.user._id,
-            status: 'completed',
-            completedAt: { $gte: week },
-        }).select('completedAt title');
 
         // Group by day
         const dailyMap = {};
@@ -143,8 +158,45 @@ export const getStats = async (req, res, next) => {
             count,
         }));
 
-        // Update user productivity score
-        const productivityScore = Math.round(completionRate * 0.7 + (total > 0 ? Math.min(total * 2, 30) : 0));
+        const velocity = recentCompletions.length;
+        const completionSpeedScore = Math.min(100, Math.round((velocity / 7) * 100));
+        const focusScore = Math.round(completionRate * 0.6 + completionSpeedScore * 0.4);
+
+        const completionDays = new Set(
+            streakCompletions
+                .filter((task) => task.completedAt)
+                .map((task) => toDayKey(task.completedAt))
+        );
+        let streak = 0;
+        let streakCursor = new Date();
+        streakCursor.setHours(0, 0, 0, 0);
+
+        if (!completionDays.has(toDayKey(streakCursor))) {
+            const yesterday = new Date(streakCursor);
+            yesterday.setDate(yesterday.getDate() - 1);
+            if (completionDays.has(toDayKey(yesterday))) {
+                streakCursor = yesterday;
+            } else {
+                streakCursor = null;
+            }
+        }
+
+        while (streakCursor && completionDays.has(toDayKey(streakCursor))) {
+            streak += 1;
+            streakCursor.setDate(streakCursor.getDate() - 1);
+        }
+
+        const weeklyFocusMinutes = (user?.focusSessions || [])
+            .filter((session) => session?.endedAt && new Date(session.endedAt) >= week)
+            .reduce((sum, session) => sum + Math.round((session.durationSeconds || 0) / 60), 0);
+
+        const productivityScoreRaw = Math.round(
+            completionRate * 0.6
+            + (total > 0 ? Math.min(total * 1.5, 20) : 0)
+            + Math.min(Math.round(weeklyFocusMinutes / 30), 20)
+        );
+        const productivityScore = Math.max(0, Math.min(100, productivityScoreRaw));
+
         await User.findByIdAndUpdate(req.user._id, {
             productivityScore,
             tasksCompleted: completed,
@@ -162,9 +214,73 @@ export const getStats = async (req, res, next) => {
                 overdue,
                 completionRate,
                 productivityScore,
+                focusScore,
+                streak,
+                velocity,
+                weeklyFocusMinutes,
                 byTier: Object.fromEntries(byTier.map((t) => [t._id, t.count])),
                 weeklyActivity,
             },
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * POST /api/tasks/focus-session
+ * Persist a completed focus session for analytics
+ */
+export const logFocusSession = async (req, res, next) => {
+    try {
+        const { taskId, startedAt, endedAt, durationSeconds } = req.body;
+        const parsedDuration = Number(durationSeconds);
+        const parsedStart = new Date(startedAt);
+        const parsedEnd = new Date(endedAt);
+
+        if (!startedAt || !endedAt || !Number.isFinite(parsedDuration)) {
+            return res.status(400).json({
+                success: false,
+                message: 'startedAt, endedAt, and durationSeconds are required.',
+            });
+        }
+
+        if (Number.isNaN(parsedStart.getTime()) || Number.isNaN(parsedEnd.getTime())) {
+            return res.status(400).json({ success: false, message: 'Invalid session timestamps.' });
+        }
+
+        if (parsedDuration <= 0) {
+            return res.status(400).json({ success: false, message: 'durationSeconds must be greater than zero.' });
+        }
+
+        if (taskId) {
+            const ownedTask = await Task.exists({ _id: taskId, owner: req.user._id });
+            if (!ownedTask) {
+                return res.status(404).json({ success: false, message: 'Task not found.' });
+            }
+        }
+
+        const focusSession = {
+            task: taskId || null,
+            startedAt: parsedStart,
+            endedAt: parsedEnd,
+            durationSeconds: Math.round(parsedDuration),
+            completed: false,
+        };
+
+        await User.findByIdAndUpdate(req.user._id, {
+            $set: { lastFocusAt: parsedEnd },
+            $push: {
+                focusSessions: {
+                    $each: [focusSession],
+                    $slice: -200,
+                },
+            },
+        });
+
+        res.status(201).json({
+            success: true,
+            session: focusSession,
         });
     } catch (error) {
         next(error);
